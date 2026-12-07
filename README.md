@@ -31,3 +31,12 @@ Interaktiv introduktion för nya funktionärer (tidtagare, vändningskontrollant
 ```
 
 Innehållet (roller, simsätt, quizfrågor) finns överst i `funktionarsskola.js`.
+
+## Ny i UBSS
+
+Guide för nya familjer: köplats, första terminen, regler i simhallen med packlista, simlinjen, tävlingar, föräldraengagemang, avgifter, vanliga frågor och kontakt. Allt innehåll är hämtat från ubss.net och varje avsnitt länkar till källan.
+
+```html
+<div id="ubss-ny"></div>
+<script src="https://cdn.jsdelivr.net/gh/Upplands-Bro-Simsallskap/ubss-engagemang@main/ny-i-ubss.js"></script>
+```
