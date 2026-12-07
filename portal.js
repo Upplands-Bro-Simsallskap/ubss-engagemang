@@ -71,6 +71,14 @@ R.forEach(r=>r.f=F[r.id]||'');
 
 var FORM='https://www.ubss.net/upplands-brosimsallskap/formular/engagemangsregistrering/24686';
 var LOGO='https://cdn06.svenskalag.se/img/clubmarks/14762.png?3';
+var INTRO_MORE=
+'<p>Allt som händer i UBSS – träningarna, tävlingarna, simlekis och fikat i hallen – finns där för att föräldrar som du ställer upp. När alla drar sitt strå till stacken blir det lätt för var och en, och resultatet blir en klubb där våra barn får bra träningar, roliga tävlingar och en trygg plats att växa på.</p>'+
+'<p>Men det fungerar bara om alla är med. Därför har vi bestämt att varje familj har en aktiv förälder. För att det ska vara rättvist mot alla som redan hjälper till betalar familjer som inte engagerar sig en extra terminsavgift – det är inget straff, utan ett sätt att dela på ansvaret.</p>'+
+'<p>Det är inte mycket som krävs. För de flesta handlar det om några få timmar per år: ett pass i caféet, en tävlingsdag vid bassängkanten eller en timme när vi riggar hallen. Och du lär känna andra föräldrar på köpet.</p>'+
+'<h3>Två tips från oss</h3>'+
+'<ul><li><b>Var snabb!</b> Hittar du ett uppdrag som passar just dig – norpa det innan någon annan gör det.</li>'+
+'<li><b>Bli tränare eller hjälptränare.</b> En timme i veckan i simhallen, hundra procent tillsammans med ditt barn. Svårt att hitta en bättre stund – och som hjälptränare behöver du ingen erfarenhet för att börja.</li></ul>'+
+'<p>Här nedanför har vi samlat de vanligaste uppdragen. Läs, markera de du gillar och anmäl dig.</p>';
 
 var css=`
 #ubss-engagemang{--navy:#0f2451;--sky:#1b8fd0;--soft:#e8f3fc;--line:#cfe2f3;--muted:#4a6280;font:15px/1.55 Roboto,Arial,sans-serif;color:#0f2451;margin:0 0 24px}
@@ -84,6 +92,17 @@ var css=`
 #ubss-engagemang .ue-intro h2{font-size:26px;font-weight:800;color:#fff}
 #ubss-engagemang .ue-intro p{margin:10px 0 0;color:#dcecfa}
 #ubss-engagemang .ue-rule{background:rgba(255,255,255,.09);border-left:4px solid #6fc7f2;border-radius:8px;padding:9px 12px;font-size:14px}
+#ubss-engagemang .ue-more{position:relative;z-index:1;margin-top:6px;animation:ueFade .25s ease-out}
+#ubss-engagemang .ue-more p{margin:12px 0 0}
+#ubss-engagemang .ue-more h3{font-size:17px;color:#fff;margin:16px 0 6px}
+#ubss-engagemang .ue-more ul{margin:0;padding-left:20px;color:#dcecfa}
+#ubss-engagemang .ue-more li{margin:6px 0}
+#ubss-engagemang .ue-more b{color:#fff}
+#ubss-engagemang .ue-moreBtn{position:relative;z-index:1;margin-top:12px;height:40px;padding:0 18px;border-radius:99px;border:1.5px solid rgba(207,232,251,.55);background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+#ubss-engagemang .ue-moreBtn:hover{background:rgba(255,255,255,.1)}
+#ubss-engagemang .ue-moreBtn:after{content:" ↓"}
+#ubss-engagemang .ue-moreBtn[aria-expanded=true]:after{content:" ↑"}
+@keyframes ueFade{from{opacity:0;transform:translateY(-4px)}}
 #ubss-engagemang .ue-stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px;color:#bfe0f8}
 #ubss-engagemang .ue-stats b{display:block;font:800 24px/1 Inter,sans-serif;color:#fff}
 #ubss-engagemang .ue-tools{display:grid;gap:10px;margin:16px 0 10px}
@@ -146,7 +165,7 @@ var css=`
 .ue-ov{position:fixed;inset:0;background:rgba(5,20,40,.55);z-index:3000;display:none;align-items:flex-end;justify-content:center}
 .ue-ov.open{display:flex}
 @media(min-width:720px){.ue-ov{align-items:center}}
-@media(prefers-reduced-motion:reduce){#ubss-engagemang *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#ubss-engagemang *{transition:none!important;animation:none!important}}
 `;
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -162,8 +181,10 @@ var minSum=R.reduce(function(a,r){return a+r.n},0);
 
 root.innerHTML=
 '<div class="ue-intro"><h2>Hitta ditt uppdrag i klubben</h2>'+
-'<p>Klubben drivs av oss föräldrar. Läs om uppdragen, se hur ofta de förväntas och markera de som passar dig.</p>'+
+'<p>UBSS drivs av engagerade föräldrar – och det räcker med några timmar om året från dig för att göra stor skillnad för alla barn.</p>'+
 '<p class="ue-rule"><b>En aktiv förälder per familj.</b> Familjer där ingen förälder är aktiv betalar en extra terminsavgift på 750 kr per termin och barn.</p>'+
+'<div class="ue-more" id="ubss-engagemang-more" hidden>'+INTRO_MORE+'</div>'+
+'<button type="button" class="ue-moreBtn" aria-expanded="false" aria-controls="ubss-engagemang-more">Läs mer</button>'+
 '<div class="ue-stats"><div><b>'+R.length+'</b>uppdrag</div><div><b>'+minSum+'+</b>platser</div><div><b>'+CATS.length+'</b>områden</div></div></div>'+
 '<div class="ue-tools"><label class="ue-search"><span style="position:absolute;left:-9999px">Sök uppdrag</span>'+
 '<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'+
@@ -238,6 +259,7 @@ function onClick(e){
   var s=e.target.closest('[data-star]');if(s){e.preventDefault();e.stopPropagation();toggle(s.dataset.star);return}
   var c=e.target.closest('.ue-chip');if(c){cat=c.dataset.c;render();return}
   var v=e.target.closest('[data-view]');if(v){view=v.dataset.view;try{localStorage.setItem('ubss-vy',view)}catch(err){}list();return}
+  var m=e.target.closest('.ue-moreBtn');if(m){var open=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',open);m.textContent=open?'Visa mindre':'Läs mer';$('.ue-more').hidden=!open;if(!open)$('.ue-intro').scrollIntoView({block:'nearest'});return}
   var a=e.target.closest('[data-act]');
   if(a&&a.dataset.act==='copy'){copy('Uppdrag jag är intresserad av i UBSS:\n'+R.filter(function(r){return fav.has(r.id)}).map(function(r){return '– '+r.t}).join('\n'),a);return}
   if(a&&a.dataset.act==='reset'){fav.clear();save();if(cat==='mina')cat='alla';render();return}
