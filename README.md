@@ -20,3 +20,14 @@ Efter en ändring på `main`: rensa jsDelivr-cachen via
 ## Integritet
 
 Portalen samlar inga personuppgifter. Stjärnmarkeringar sparas bara i besökarens webbläsare (localStorage). Anmälan görs i Svenskalag-formuläret *Engagemangsregistrering*.
+
+## Funktionärsskolan
+
+Interaktiv introduktion för nya funktionärer (tidtagare, vändningskontrollant, måldomare, sekretariat) med startordning, simsättsregler, tidtagningsövning och quiz. Bygger på Svensk Simidrotts tävlingsbestämmelser, kapitel 4 Simning (2026-03-22).
+
+```html
+<div id="ubss-funktionarsskola"></div>
+<script src="https://cdn.jsdelivr.net/gh/Upplands-Bro-Simsallskap/ubss-engagemang@main/funktionarsskola.js"></script>
+```
+
+Innehållet (roller, simsätt, quizfrågor) finns överst i `funktionarsskola.js`.

@@ -10,8 +10,8 @@ if(!root||root.dataset.ready)return;root.dataset.ready='1';
 const VERSION='0.1';
 const CATS=[['tavling','Tävling'],['evenemang','Evenemang & café'],['traning','Träning'],['samordning','Samordning'],['styrelse','Styrelse']];
 const R=[
- {id:'tavlingsfunktionar',t:'Tävlingsfunktionär',c:'tavling',n:20,need:'20 personer',per:'per tävling',time:'Ett pass på 3–5 timmar, 2–4 tävlingar per år',pre:'Inga – funktionärsutbildning ges av klubben',load:'Låg',s:'Var med på bassängkanten och få tävlingen att flyta – tidtagning, vändningsdomare eller startområde.',
-  d:'Utan funktionärer inga simtävlingar. Du tar ett pass vid en av klubbens hemmatävlingar och får en tydlig roll, exempelvis tidtagare, vändningsdomare eller ansvarig för startfållan. Många börjar här och går sedan vidare till domarutbildning.',
+ {id:'tavlingsfunktionar',t:'Tävlingsfunktionär',c:'tavling',n:20,need:'20 personer',per:'per tävling',time:'Ett pass på 3–5 timmar, 2–4 tävlingar per år',pre:'Inga – funktionärsutbildning ges av klubben',load:'Låg',s:'Var med på bassängkanten och få tävlingen att flyta – tidtagning, vändningskontrollant eller startområde.',
+  d:'Utan funktionärer inga simtävlingar. Du tar ett pass vid en av klubbens hemmatävlingar och får en tydlig roll, exempelvis tidtagare, vändningskontrollant eller ansvarig för startfållan. Hela rollen går att lära sig i klubbens funktionärsskola innan första passet.',
   x:['Tidtagning vid en bana','Kontrollera vändningar','Hjälpa simmare till rätt heat','Delta i kort genomgång före start']},
  {id:'swimrun',t:'Swimrun',c:'tavling',n:20,nMax:30,need:'20–30 personer',per:'per arrangemang',time:'En halv till hel dag, en gång per år',pre:'Inga',load:'Medel',s:'Hjälp till vid klubbens swimrun – vätskekontroller, banvakter, målgång och utdelning.',
   d:'Swimrun är ett av klubbens större arrangemang och en viktig inkomstkälla. Funktionärer behövs längs banan, vid växlingar och vid målgång. Uppdraget passar dig som gillar att vara ute och vill göra en stor insats under en dag.',
